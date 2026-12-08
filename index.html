@@ -204,6 +204,7 @@ nav .links a[aria-current="page"]{color:var(--bg);background:var(--mint)}
 .reel,.gal button{position:relative;margin:0;padding:0;overflow:hidden;background:#000;border:1px solid rgba(159,240,203,.15);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
 .r-main{aspect-ratio:16/9}.r-teaser{aspect-ratio:9/16}
 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.reel .pbar{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:2;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--b),var(--g),var(--mint));pointer-events:none}
 .reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(1,8,12,.85));font-weight:800;font-size:15px;pointer-events:none}
 .reel figcaption small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
 .snd{position:absolute;top:12px;left:12px;z-index:1;display:inline-flex;align-items:center;gap:8px;font:700 14px Manrope,system-ui,sans-serif;color:var(--ink);background:rgba(3,16,24,.7);border:1px solid var(--g);border-radius:999px;padding:8px 14px 8px 10px;min-height:40px;cursor:pointer;backdrop-filter:blur(6px)}
@@ -404,7 +405,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <a class="btn wa js-wa" href="#contacto"><svg><use href="#i-wa"/></svg>Cotiza por WhatsApp</a>
 </div><span class="scrollbar" id="sbar"></span></nav>
 
-<header class="band hero" id="inicio" data-page="inicio"><video class="bgv" muted loop playsinline autoplay preload="metadata" poster="media/vive.jpg" src="media/vive.mp4" aria-hidden="true" tabindex="-1"></video><div class="wrap">
+<header class="band hero" id="inicio" data-page="inicio"><video class="bgv" muted loop playsinline autoplay preload="metadata" poster="media/vive.jpg" src="media/vive-bg.mp4" aria-hidden="true" tabindex="-1"></video><div class="wrap">
   <div class="top">
     <div>
       <h1 class="name"><small>DJ</small>YOE'S</h1>
@@ -479,12 +480,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <figure class="reel r-main">
       <video muted loop playsinline preload="none" poster="media/toca.jpg" src="media/toca.mp4" aria-label="Video: DJ Yoe's mezclando en vivo"></video>
       <button type="button" class="snd" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".35"/></svg><span>Activar sonido</span></button>
-      <figcaption>Así toco<small>Mezclando en vivo · 18 s</small></figcaption>
+      <i class="pbar" aria-hidden="true"></i><figcaption>Así toco<small>Mezclando en vivo · 17 s</small></figcaption>
     </figure>
     <figure class="reel r-teaser">
       <video muted loop playsinline preload="none" poster="media/vive.jpg" src="media/vive.mp4" aria-label="Video: el ambiente de mis eventos"></video>
       <button type="button" class="snd" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".35"/></svg><span>Activar sonido</span></button>
-      <figcaption>Así se vive<small>La pista llena · 11 s</small></figcaption>
+      <i class="pbar" aria-hidden="true"></i><figcaption>Así se vive<small>La pista llena · 13 s</small></figcaption>
     </figure>
   </div>
   <div class="gal js-gal"></div>
@@ -950,6 +951,7 @@ $1(".js-gal").innerHTML=DATOS.galeria.map(f=>'<button type="button" data-src="'+
 document.addEventListener("click",e=>{const b=e.target.closest(".gal button,.real button");if(b)openLb(b.dataset.src,b.querySelector("img").alt);});
 function muteReel(f){const v=f.querySelector("video"),b=f.querySelector(".snd");v.muted=true;b.setAttribute("aria-pressed","false");b.querySelector("span").textContent="Activar sonido";b.querySelector(".sw").setAttribute("opacity",.35);}
 $(".reel").forEach(f=>{const rv=f.querySelector("video"),sb=f.querySelector(".snd");
+  {const pb=f.querySelector(".pbar");let rq=0;const tick=()=>{rq=0;if(rv.duration)pb.style.transform="scaleX("+(rv.currentTime/rv.duration)+")";if(!rv.paused)rq=requestAnimationFrame(tick);};rv.addEventListener("play",()=>{if(!rq)rq=requestAnimationFrame(tick);});rv.addEventListener("seeked",tick);}
   new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!reduce)rv.play().catch(()=>{});}else{rv.pause();if(!rv.muted)muteReel(f);}},{threshold:.35}).observe(rv);
   if(reduce)rv.controls=true;
   sb.addEventListener("click",()=>{const on=rv.muted;$(".reel").forEach(muteReel);if(on){rv.muted=false;sb.setAttribute("aria-pressed","true");sb.querySelector("span").textContent="Silenciar";sb.querySelector(".sw").setAttribute("opacity",1);if(playing)stopBeat();rv.currentTime=0;rv.play().catch(()=>{});}});
