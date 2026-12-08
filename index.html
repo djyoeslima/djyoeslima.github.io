@@ -242,6 +242,7 @@ nav .links a[aria-current="page"]{color:var(--bg);background:var(--mint)}
 .info .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .info a.small{color:var(--mint);font-weight:700;font-size:15px}
 /* luces */
+.luz{border-top:1px solid var(--line);background:linear-gradient(180deg,#061722,var(--bg) 60%)}
 .lgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 .lshow{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:radial-gradient(120% 80% at 50% 110%,#0c2c3f 0%,#04121b 55%,#02080d 100%);border:1px solid var(--line)}
 .truss{position:absolute;left:8%;right:8%;top:7%;height:16px;border-radius:4px;background:repeating-linear-gradient(45deg,#2b3a44 0 3px,transparent 3px 12px),linear-gradient(#1a252d,#0f171d);display:flex;justify-content:space-around;align-items:flex-end;box-shadow:0 2px 0 #0b1217}
@@ -354,7 +355,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .bar .btn{flex:1}
 @media(prefers-reduced-motion:reduce){.tap span,.ticker div,.eq.idle span{animation:none}html{scroll-behavior:auto}}
 @media(max-width:1080px){nav .wrap{flex-wrap:wrap}nav .links{order:3;width:100%;flex-wrap:wrap;justify-content:center;gap:4px}}
-@media(max-width:600px){nav .wrap{padding-top:8px;padding-bottom:8px;row-gap:6px}nav .links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}nav .links a{text-align:center;padding:7px 2px;font-size:13.5px;border-color:var(--line)}}
+@media(max-width:600px){nav .wrap{padding-top:8px;padding-bottom:8px;row-gap:6px}nav .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}nav .links a{text-align:center;padding:7px 4px;font-size:14px;border-color:var(--line)}}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.deck{grid-row:2}.jog{width:min(78vw,360px)}.mixwrap,.viewer{grid-template-columns:minmax(0,1fr)}.pk{grid-template-columns:minmax(0,1fr)}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.jog{width:min(64vw,280px)}nav .wa{display:none}.bar{display:flex}body{padding-bottom:76px}.top .ghost{display:none}.mixer{padding:12px;gap:6px}.track{height:100px}.knob{width:38px;margin-left:-19px}.ch b{font-size:13px}.leds i{width:20px}.two,.cgrid{grid-template-columns:minmax(0,1fr)}.stage3d{min-height:340px}.cta .btn{flex:1 1 100%}}
 </style>
@@ -367,7 +368,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <nav><div class="wrap">
   <a class="logo" href="#inicio"><img src="logo-icono.png" alt="">DJ <b>YOE'S</b></a>
-  <div class="links" aria-label="Secciones"><a href="#inicio" data-p="inicio">Inicio</a><a href="#envivo" data-p="envivo">En vivo</a><a href="#equipos" data-p="equipos">Equipos</a><a href="#luces" data-p="luces">Luces</a><a href="#paquetes" data-p="paquetes">Paquetes</a><a href="#como" data-p="preguntas">Preguntas</a><a href="#cotizar" data-p="reservar">Reservar</a></div>
+  <div class="links" aria-label="Secciones"><a href="#inicio" data-p="inicio">Inicio</a><a href="#envivo" data-p="envivo">En vivo</a><a href="#equipos" data-p="equipos">Equipos</a><a href="#paquetes" data-p="paquetes">Paquetes</a><a href="#como" data-p="preguntas">Preguntas</a><a href="#cotizar" data-p="reservar">Reservar</a></div>
   <a class="btn wa js-wa" href="#contacto"><svg><use href="#i-wa"/></svg>Cotiza por WhatsApp</a>
 </div><span class="scrollbar" id="sbar"></span></nav>
 
@@ -471,7 +472,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <header class="scene" data-page="equipos" style="--img:url(fotos/flx10-jardin.jpg);--pos:50% 45%"><div class="wrap">
   <p class="eyebrow">Mis equipos</p>
   <h2>Equipos en 360°</h2>
-  <p class="lead">Las consolas con las que toco y los parlantes que alquilo. Gira cada uno con el dedo o el mouse para verlo por todos lados.</p>
+  <p class="lead">Las consolas con las que toco, los parlantes y las luces que alquilo. Gira cada equipo con el dedo o el mouse para verlo por todos lados.</p>
   <button type="button" class="cue" aria-label="Bajar al contenido"><span></span></button>
 </div></header>
 <section class="band gear" id="equipos" data-page="equipos"><div class="wrap">
@@ -498,13 +499,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <p class="note" style="margin-top:10px">Medidas según Pioneer DJ. Las consolas no se alquilan: son con las que toco. Según tu evento, llevo la que mejor va.</p>
 </div></section>
 
-<header class="scene" data-page="luces" style="--img:url(fotos/luces.jpg);--pos:50% 55%"><div class="wrap">
+<section class="band luz" id="luces" data-page="equipos"><div class="wrap">
   <p class="eyebrow">Alquiler de luces</p>
   <h2>Luces para tu evento</h2>
-  <p class="lead">Además de parlantes, alquilo luces para que tu fiesta se vea como se siente. Con o sin DJ.</p>
-  <button type="button" class="cue" aria-label="Bajar al contenido"><span></span></button>
-</div></header>
-<section class="band luz" id="luces" data-page="luces"><div class="wrap">
+  <p class="lead" style="margin-bottom:26px">Además de parlantes, alquilo luces para que tu fiesta se vea como se siente. Con o sin DJ.</p>
   <div class="lgrid">
     <div class="lshow" id="lshow" aria-hidden="true">
       <div class="truss"><i></i><i></i><i></i><i></i></div>
@@ -690,11 +688,11 @@ $(".js-adel").forEach(e=>e.textContent=DATOS.adelanto||"te explico cómo por Wha
 $(".js-adel2").forEach(e=>{e.textContent="Reserva con "+DATOS.anticipacion+" de anticipación y un adelanto del 50 %, por "+DATOS.pagos+". El resto, antes del evento.";});
 /* barra de avance como una pista */
 /* páginas: el menú muestra una sección a la vez */
-{const PAGES=[["inicio","Inicio"],["envivo","En vivo"],["equipos","Equipos"],["luces","Luces"],["paquetes","Paquetes"],["preguntas","Preguntas"],["reservar","Reservar"]];
- const FIRST={inicio:"inicio",envivo:"envivo",equipos:"equipos",luces:"luces",paquetes:"paquetes",preguntas:"como",reservar:"cotizar"};
+{const PAGES=[["inicio","Inicio"],["envivo","En vivo"],["equipos","Equipos"],["paquetes","Paquetes"],["preguntas","Preguntas"],["reservar","Reservar"]];
+ const FIRST={inicio:"inicio",envivo:"envivo",equipos:"equipos",paquetes:"paquetes",preguntas:"como",reservar:"cotizar"};
  const secs=[...document.querySelectorAll("[data-page]")],links=[...document.querySelectorAll("nav .links a")];
  const prev=$1(".pager .prev"),next=$1(".pager .next-scene");
- const NX={inicio:["media/vive.jpg","50% 40%","Vuelve al inicio","Escríbeme y separa tu fecha."],equipos:["fotos/flx10-jardin.jpg","50% 45%","Equipos","Mis consolas y los parlantes que alquilo, en 360°."],luces:["fotos/luces.jpg","50% 55%","Luces","Alquila luces para ambientar tu evento."],envivo:["fotos/pista.jpg","50% 62%","En vivo","Mira cómo toco y cómo se llena la pista."],paquetes:["fotos/mezclando.jpg","50% 30%","Paquetes","Un paquete para cada tipo de evento."],preguntas:["fotos/flx4-local.jpg","50% 55%","Preguntas","Cómo funciona y lo que más me preguntan."],reservar:["fotos/evento.jpg","50% 28%","Reservar","Cotiza en 3 pasos y separa tu fecha."]};let cur="";
+ const NX={inicio:["media/vive.jpg","50% 40%","Vuelve al inicio","Escríbeme y separa tu fecha."],equipos:["fotos/flx10-jardin.jpg","50% 45%","Equipos","Consolas, parlantes en 360° y luces."],envivo:["fotos/pista.jpg","50% 62%","En vivo","Mira cómo toco y cómo se llena la pista."],paquetes:["fotos/mezclando.jpg","50% 30%","Paquetes","Un paquete para cada tipo de evento."],preguntas:["fotos/flx4-local.jpg","50% 55%","Preguntas","Cómo funciona y lo que más me preguntan."],reservar:["fotos/evento.jpg","50% 28%","Reservar","Cotiza en 3 pasos y separa tu fecha."]};let cur="";
  const pageOf=id=>{const el=id&&document.getElementById(id);const sec=el&&el.closest("[data-page]");return sec?sec.dataset.page:null;};
  function go(first){const id=decodeURIComponent(location.hash.slice(1));const pg=pageOf(id)||"inicio";
   if(pg!==cur){cur=pg;secs.forEach(e=>{const on=e.dataset.page===pg;e.classList.toggle("off",!on);e.classList.remove("pg-in");if(on){void e.offsetWidth;if(!first)e.classList.add("pg-in");}});
