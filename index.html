@@ -242,6 +242,16 @@ nav .links a[aria-current="page"]{color:var(--bg);background:var(--mint)}
 .info .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .info a.small{color:var(--mint);font-weight:700;font-size:15px}
 /* luces */
+.eqsw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:34px}
+.eqsw a{text-decoration:none;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(8,33,47,.55);display:flex;flex-direction:column;gap:2px;transition:border-color .2s}
+.eqsw a:hover{border-color:var(--mint)}.eqsw a.on{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+@media(min-width:1081px){.eqsw{position:sticky;top:82px;z-index:3}.eqsw a{background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(8px)}}
+.eqsw b{font:800 17px Lexend,Arial,sans-serif}.eqsw span{color:var(--soft);font-size:14px}
+.eqsw a:last-child b{color:var(--soft)}
+.pant{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 24px;border-radius:20px;border:1px dashed #1f5674;background:rgba(8,33,47,.4)}
+.pant h3{font-size:22px;margin:2px 0 4px}.pant p{margin:0;color:var(--soft)}.pant .eyebrow{margin:0}
+.nr{border-top:1px solid var(--line)}
+.nr .eyebrow{color:var(--soft)}
 .luz{border-top:1px solid var(--line);background:linear-gradient(180deg,#061722,var(--bg) 60%)}
 .lgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 .lshow{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:radial-gradient(120% 80% at 50% 110%,#0c2c3f 0%,#04121b 55%,#02080d 100%);border:1px solid var(--line)}
@@ -471,23 +481,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <header class="scene" data-page="equipos" style="--img:url(fotos/flx10-jardin.jpg);--pos:50% 45%"><div class="wrap">
   <p class="eyebrow">Mis equipos</p>
-  <h2>Equipos en 360°</h2>
-  <p class="lead">Las consolas con las que toco, los parlantes y las luces que alquilo. Gira cada equipo con el dedo o el mouse para verlo por todos lados.</p>
+  <h2>Lo que alquilo y con lo que toco</h2>
+  <p class="lead">Primero, lo que alquilo: parlantes, luces y pantalla bajo pedido. Después, las consolas con las que toco, que no se alquilan.</p>
   <button type="button" class="cue" aria-label="Bajar al contenido"><span></span></button>
 </div></header>
 <section class="band gear" id="equipos" data-page="equipos"><div class="wrap">
-  <div class="viewer">
+  <div class="eqsw" role="navigation" aria-label="Partes de Equipos"><a href="#equipos" class="on"><b>Se alquila</b><span>Parlantes, luces y pantalla</span></a><a href="#consolas"><b>No se alquila</b><span>Las consolas con las que toco</span></a></div>
+  <p class="eyebrow">Se alquila</p>
+  <h2>Parlantes para alquilar</h2>
+  <p class="lead">Se alquilan con o sin DJ. Gira cada uno para verlo por todos lados.</p>
+  <div class="viewer js-viewer" data-g="alquila">
     <div>
-      <div class="tabs js-tabs" role="tablist" aria-label="Equipos"></div>
-      <div class="stage3d" id="stage3d" tabindex="0" role="img" aria-label="Vista 3D del equipo. Usa las flechas para girarlo.">
-        <div class="load" id="load">Cargando vista 360°…</div>
-        <button type="button" class="refb" id="refb" aria-pressed="true">Ver de cerca</button>
+      <div class="tabs js-tabs" role="tablist" aria-label="Parlantes que alquilo"></div>
+      <div class="stage3d" tabindex="0" role="img" aria-label="Vista 3D del equipo. Usa las flechas para girarlo.">
+        <div class="load">Cargando vista 360°…</div>
+        <button type="button" class="refb" aria-pressed="true">Ver de cerca</button>
         <div class="hint"><span><b>Arrastra</b> para girar</span><span>Modelo ilustrativo</span></div>
       </div>
     </div>
-    <div class="info" id="info"></div>
+    <div class="info"></div>
   </div>
-  <h3 style="margin-top:40px">Mis dos consolas: FLX10 y FLX4</h3>
+</div></section>
+
   <div class="cmpw"><table class="cmp">
     <thead><tr><th></th><th>Consola grande<br><b>DDJ-FLX10</b></th><th>Consola pequeña<br><b>DDJ-FLX4</b></th></tr></thead>
     <tbody>
@@ -524,7 +539,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       </div>
     </div>
   </div>
+  <div class="pant"><div><p class="eyebrow">Se consigue</p><h3>Pantalla, bajo pedido</h3><p>Si tu evento necesita pantalla, te la consigo. Se coordina al cotizar.</p></div><a class="btn ghost js-pwa">Consultar pantalla</a></div>
 </div></section>
+
+<section class="band gear nr" id="consolas" data-page="equipos"><div class="wrap">
+  <p class="eyebrow">No se alquila</p>
+  <h2>Las consolas con las que toco</h2>
+  <p class="lead">Son mis equipos de trabajo: los llevo yo cuando me contratas como DJ. No se alquilan.</p>
+  <div class="viewer js-viewer" data-g="toca">
+    <div>
+      <div class="tabs js-tabs" role="tablist" aria-label="Consolas con las que toco"></div>
+      <div class="stage3d" tabindex="0" role="img" aria-label="Vista 3D del equipo. Usa las flechas para girarlo.">
+        <div class="load">Cargando vista 360°…</div>
+        <button type="button" class="refb" aria-pressed="true">Ver de cerca</button>
+        <div class="hint"><span><b>Arrastra</b> para girar</span><span>Modelo ilustrativo</span></div>
+      </div>
+    </div>
+    <div class="info"></div>
+  </div>
+  <h3 style="margin-top:40px">Mis dos consolas: FLX10 y FLX4</h3>
 
 <header class="scene" data-page="paquetes" style="--img:url(fotos/mezclando.jpg);--pos:50% 30%"><div class="wrap">
   <p class="eyebrow">Paquetes</p>
@@ -650,13 +683,13 @@ const DATOS = {
   /* Luces que alquila. Cuando tengas los modelos, agrega cada una así:
      {nombre:"Cabeza móvil", texto:"Para la pista de baile.", foto:"fotos/luz-1.jpg"}. Si queda vacío, la página muestra un texto general. */
   luces: [],
-  /* Equipos del visor 360° (consolas con las que toca; parlantes que alquila). "forma" elige el dibujo 3D: grande, pequena, parlante o columna.
+  /* Equipos del visor 360° (consolas con las que toca; parlantes que alquila). "grupo": alquila (sección Se alquila) o toca (No se alquila). "forma" elige el dibujo 3D: grande, pequena, parlante o columna.
      "ficha" es la página oficial de la marca; deja "" si no hay. */
   equipos: [
-    {forma:"grande",tipo:"Consola grande",nombre:"Pioneer DJ DDJ-FLX10",texto:"Mi consola de 4 canales, con un jog con pantalla a cada lado. Con ella toco en bodas, quinceañeros y eventos con mucha gente. No se alquila.",medidas:"71,6 × 40 × 7,3 cm (ancho, fondo y alto, según Pioneer DJ). En el visor está sobre una mesa de eventos de 1,80 m, a escala.",ficha:"https://www.pioneerdj.com/es/product/dj-controllers/ddj-flx10/",fotos:["fotos/flx10-jardin.jpg","fotos/flx10-jardin-2.jpg"]},
-    {forma:"pequena",tipo:"Consola pequeña",nombre:"Pioneer DJ DDJ-FLX4",texto:"Mi consola compacta de 2 canales. Con ella toco en cumpleaños y reuniones en casa. No se alquila.",medidas:"48,2 × 27,3 × 5,9 cm (ancho, fondo y alto, según Pioneer DJ). En el visor está sobre una mesa de eventos de 1,80 m, a escala.",ficha:"https://www.pioneerdj.com/es/product/dj-controllers/ddj-flx4/",fotos:["fotos/flx4-local.jpg","fotos/flx4-carpa.jpg"]},
-    {forma:"parlante",tipo:"Parlante",nombre:"Audiocenter GT515A",texto:"Parlante activo de 15 pulgadas. Va sobre su trípode, a la altura de la gente, para que el sonido llegue a todo el lugar. Se alquila con o sin DJ.",medidas:"En el visor está sobre un trípode y, al lado, una persona de 1,70 m como referencia. El tamaño del dibujo es aproximado; las medidas exactas, por confirmar.",ficha:""},
-    {forma:"columna",tipo:"Parlante de columna",nombre:"RCF EVOX J9",texto:"Sistema de columna: un subwoofer abajo para los graves y una columna delgada arriba. Se alquila con o sin DJ.",medidas:"2,08 m de alto armado, según RCF. Al lado, una persona de 1,70 m como referencia.",ficha:"https://www.rcf.it/es/products/product-detail/evox-j9"}
+    {grupo:"toca",forma:"grande",tipo:"Consola grande",nombre:"Pioneer DJ DDJ-FLX10",texto:"Mi consola de 4 canales, con un jog con pantalla a cada lado. Con ella toco en bodas, quinceañeros y eventos con mucha gente. No se alquila.",medidas:"71,6 × 40 × 7,3 cm (ancho, fondo y alto, según Pioneer DJ). En el visor está sobre una mesa de eventos de 1,80 m, a escala.",ficha:"https://www.pioneerdj.com/es/product/dj-controllers/ddj-flx10/",fotos:["fotos/flx10-jardin.jpg","fotos/flx10-jardin-2.jpg"]},
+    {grupo:"toca",forma:"pequena",tipo:"Consola pequeña",nombre:"Pioneer DJ DDJ-FLX4",texto:"Mi consola compacta de 2 canales. Con ella toco en cumpleaños y reuniones en casa. No se alquila.",medidas:"48,2 × 27,3 × 5,9 cm (ancho, fondo y alto, según Pioneer DJ). En el visor está sobre una mesa de eventos de 1,80 m, a escala.",ficha:"https://www.pioneerdj.com/es/product/dj-controllers/ddj-flx4/",fotos:["fotos/flx4-local.jpg","fotos/flx4-carpa.jpg"]},
+    {grupo:"alquila",forma:"parlante",tipo:"Parlante",nombre:"Audiocenter GT515A",texto:"Parlante activo de 15 pulgadas. Va sobre su trípode, a la altura de la gente, para que el sonido llegue a todo el lugar. Se alquila con o sin DJ.",medidas:"En el visor está sobre un trípode y, al lado, una persona de 1,70 m como referencia. El tamaño del dibujo es aproximado; las medidas exactas, por confirmar.",ficha:""},
+    {grupo:"alquila",forma:"columna",tipo:"Parlante de columna",nombre:"RCF EVOX J9",texto:"Sistema de columna: un subwoofer abajo para los graves y una columna delgada arriba. Se alquila con o sin DJ.",medidas:"2,08 m de alto armado, según RCF. Al lado, una persona de 1,70 m como referencia.",ficha:"https://www.rcf.it/es/products/product-detail/evox-j9"}
   ],
   /* Grabaciones de sus mezclas (30 a 60 s). Sube el audio junto a la página y escribe aquí su nombre.
      Ej.: {titulo:"Cumbia y salsa para matrimonio", archivo:"mezcla1.mp3"}. Si queda vacío, la sección no se muestra. */
@@ -930,21 +963,28 @@ $1(".js-cg").innerHTML=[cel&&item("Celular y WhatsApp","+51 "+fmt,waBase),zonaC&
   tt&&item("TikTok","@"+tt,"https://www.tiktok.com/@"+tt),ig&&item("Instagram","@"+ig,"https://instagram.com/"+ig),DATOS.facebook&&item("Facebook","Ver página",DATOS.facebook),
   DATOS.horario&&item("Horario de atención",DATOS.horario,"")].filter(Boolean).join("");
 
-/* visor 360°: pestañas y texto */
-let pick=0,show3d=null;
-const tabs=$1(".js-tabs"),info=$1("#info");
-tabs.innerHTML=DATOS.equipos.map((e,i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+esc(e.tipo)+"</button>").join("");
-const showInfo=i=>{const e=DATOS.equipos[i];info.innerHTML='<span class="kind">'+esc(e.tipo)+"</span><h3>"+esc(e.nombre)+"</h3><p>"+esc(e.texto)+"</p>"+(e.medidas?'<p class="med"><b>Medidas:</b> '+esc(e.medidas)+"</p>":"")+(e.fotos&&e.fotos.length?'<span class="kind">Mi equipo, en fotos reales</span><div class="real">'+e.fotos.map(f=>'<button type="button" data-src="'+esc(f)+'"><img loading="lazy" src="'+esc(f)+'" alt="Foto real de '+esc(e.nombre)+'"></button>').join("")+"</div>":"")+'<p class="note">El visor es un dibujo 3D hecho para esta página.</p><div class="row"><a class="btn wa" '+waAttr("Hola DJ Yoe's, quiero consultar por el equipo "+e.nombre+".")+'><svg><use href="#i-wa"/></svg>Consultar este equipo</a></div>'+(e.ficha?'<a class="small" href="'+esc(e.ficha)+'" target="_blank" rel="noopener">Ver fotos en la web oficial de la marca</a>':"");};
-tabs.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;pick=+b.dataset.i;$(".js-tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));showInfo(pick);if(show3d)show3d(pick);});
-tabs.addEventListener("keydown",ev=>{if(ev.key!=="ArrowRight"&&ev.key!=="ArrowLeft")return;const n=(pick+(ev.key==="ArrowRight"?1:-1)+DATOS.equipos.length)%DATOS.equipos.length;const b=tabs.children[n];b.focus();b.click();});
-showInfo(0);
+/* visores 360°: uno para lo que se alquila y otro para las consolas (no se alquilan) */
+let threeP=null;
+const loadThree=()=>threeP||(threeP=new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="three.min.js";sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc);}));
+$(".js-viewer").forEach(root=>{
+  const idx=DATOS.equipos.map((e,i)=>e.grupo===root.dataset.g?i:-1).filter(i=>i>=0);
+  if(!idx.length){root.remove();return;}
+  let pick=idx[0],show3d=null;
+  const tabs=root.querySelector(".js-tabs"),info=root.querySelector(".info"),stage=root.querySelector(".stage3d"),load=root.querySelector(".load");
+  tabs.innerHTML=idx.map(i=>'<button type="button" role="tab" aria-selected="'+(i===pick)+'" data-i="'+i+'">'+esc(DATOS.equipos[i].tipo)+"</button>").join("");
+  const showInfo=i=>{const e=DATOS.equipos[i];info.innerHTML='<span class="kind">'+esc(e.tipo)+(e.grupo==="toca"?" · no se alquila":" · se alquila")+"</span><h3>"+esc(e.nombre)+"</h3><p>"+esc(e.texto)+"</p>"+(e.medidas?'<p class="med"><b>Medidas:</b> '+esc(e.medidas)+"</p>":"")+(e.fotos&&e.fotos.length?'<span class="kind">Mi equipo, en fotos reales</span><div class="real">'+e.fotos.map(f=>'<button type="button" data-src="'+esc(f)+'"><img loading="lazy" src="'+esc(f)+'" alt="Foto real de '+esc(e.nombre)+'"></button>').join("")+"</div>":"")+'<p class="note">El visor es un dibujo 3D hecho para esta página.</p><div class="row"><a class="btn wa" '+waAttr(e.grupo==="toca"?"Hola DJ Yoe's, quiero contratarte como DJ para mi evento.":"Hola DJ Yoe's, quiero consultar por el alquiler del "+e.nombre+".")+'><svg><use href="#i-wa"/></svg>'+(e.grupo==="toca"?"Contratar DJ":"Consultar alquiler")+'</a></div>'+(e.ficha?'<a class="small" href="'+esc(e.ficha)+'" target="_blank" rel="noopener">Ver fotos en la web oficial de la marca</a>':"");};
+  tabs.addEventListener("click",ev=>{const bt=ev.target.closest("button");if(!bt)return;pick=+bt.dataset.i;tabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===bt));showInfo(pick);if(show3d)show3d(pick);});
+  tabs.addEventListener("keydown",ev=>{if(ev.key!=="ArrowRight"&&ev.key!=="ArrowLeft")return;const k=idx.indexOf(pick),n=(k+(ev.key==="ArrowRight"?1:-1)+idx.length)%idx.length;const bt=tabs.children[n];bt.focus();bt.click();});
+  showInfo(pick);
+  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();loadThree().then(()=>{try{show3d=init3d(stage);show3d(pick);load.remove();}catch(e){load.textContent="Tu navegador no pudo mostrar la vista 3D.";}},()=>{load.textContent="No se pudo cargar la vista 3D. Revisa tu conexión.";});},{rootMargin:"300px"});
+  io.observe(stage);
+});
+/* botón de pantalla y resaltado de la parte activa de Equipos */
+{const pw=$1(".js-pwa");pw.outerHTML='<a class="btn ghost js-pwa" '+waAttr("Hola DJ Yoe's, necesito pantalla para mi evento.")+'>Consultar pantalla</a>';
+ const sw=[...$(".eqsw a")];const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==="consolas"?"#consolas":"#equipos";sw.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===id));}});},{rootMargin:"-45% 0px -45% 0px"});
+ ["#equipos","#luces","#consolas"].forEach(q=>ob.observe($1(q)));}
 
-/* carga three.js solo cuando el visor está cerca */
-const stage=$1("#stage3d"),load=$1("#load");
-const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();const s=document.createElement("script");s.src="three.min.js";s.onload=()=>{try{show3d=init3d();show3d(pick);load.remove();}catch(e){load.textContent="Tu navegador no pudo mostrar la vista 3D.";}};s.onerror=()=>{load.textContent="No se pudo cargar la vista 3D. Revisa tu conexión.";};document.head.appendChild(s);},{rootMargin:"400px"});
-io.observe(stage);
-
-function init3d(){
+function init3d(stage){
   const T=THREE;
   const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.75:2));
   r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;stage.prepend(r.domElement);
@@ -1178,7 +1218,7 @@ function init3d(){
   stage.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;vel=0;try{stage.setPointerCapture(e.pointerId);}catch(_){}});
   stage.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;vel=dx*.01;rotY+=vel;idle=0;});
   stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();vel=(e.key==="ArrowRight"?1:-1)*.06;idle=0;}});
-  const refb=document.getElementById("refb");refb.addEventListener("pointerdown",e=>e.stopPropagation());
+  const refb=stage.querySelector(".refb");refb.addEventListener("pointerdown",e=>e.stopPropagation());
   refb.addEventListener("click",()=>{refOn=!refOn;refb.textContent=refOn?"Ver de cerca":"Ver con referencia de tamaño";refb.setAttribute("aria-pressed",refOn);show(curI);});
   const up=()=>{drag=false;};stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
   let vis=true,run=false,ent=1;
