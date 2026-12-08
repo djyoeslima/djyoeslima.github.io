@@ -282,11 +282,33 @@ nav .links a[aria-current="page"]{color:var(--bg);background:var(--mint)}
 @media(max-width:900px){.lgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.beam,.haze{animation:none!important}}
 /* paquetes por evento */
-.pkq{font:800 15px Lexend,Arial,sans-serif;color:var(--mint);margin:0 0 10px}
+.pkq{font:800 15px Lexend,Arial,sans-serif;color:var(--mint);margin:26px 0 10px}
+.pkall{border:1px solid var(--g);border-radius:18px;padding:16px 20px;background:rgba(47,169,124,.08)}
+.pkall b{font:800 16px Lexend,Arial,sans-serif;color:var(--mint)}
+.pkall ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px}
+.pkall li{position:relative;padding-left:24px;color:var(--ink);font-size:15px}
+.pkall li::before,.pkc li::before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23031018' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.pkgh{margin:38px 0 4px;font-size:clamp(22px,2.6vw,28px)}
+.pkgs{color:var(--soft);margin:0 0 16px}
+.pkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pkc{scroll-margin-top:110px;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),#061722);position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.pkc::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--b),var(--g),var(--mint))}
+.pkc .ev{font:800 12px Lexend,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.pkc h3{font-size:24px;margin:0}
+.pkc .pd{color:var(--soft);font-size:15px;margin:0}
+.pkc ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}
+.pkc li{position:relative;padding-left:26px;font-size:15px}
+.pkc .acts{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.pkc .acts .btn{justify-content:center}
+.pkc .acts a.link{text-align:center;color:var(--mint);font-weight:700;font-size:14.5px}
+.pkc.hl{border-color:var(--mint);box-shadow:0 0 0 2px var(--mint),0 0 32px #9ff0cb33}
+.pkc.med{border-style:dashed}
+@media(min-width:1201px){.pkgrid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.pkgrid.g4 .pkc{padding:20px}}
+@media(max-width:1000px){.pkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pkall ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pkgrid,.pkall ul{grid-template-columns:minmax(0,1fr)}}
 .pkev{display:flex;flex-wrap:wrap;gap:8px}
-.pkev button{font:700 14.5px Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid #1f5674;border-radius:999px;padding:9px 15px;min-height:42px;cursor:pointer;transition:background .15s,border-color .15s}
-.pkev button:hover{border-color:var(--mint)}
-.pkev button[aria-selected=true]{background:var(--mint);color:var(--bg);border-color:var(--mint)}
+.pkev a{text-decoration:none;font:700 14.5px Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid #1f5674;border-radius:999px;padding:9px 15px;min-height:42px;cursor:pointer;transition:background .15s,border-color .15s}
+.pkev a:hover{border-color:var(--mint)}
 .pkd{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);background:linear-gradient(180deg,var(--bg2),#061722);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.4vw,36px);position:relative;overflow:hidden}
 .pkd::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--b),var(--g),var(--mint))}
 .pkd h3{font-size:clamp(26px,3.4vw,38px);margin:8px 0 8px}
@@ -304,7 +326,7 @@ nav .links a[aria-current="page"]{color:var(--bg);background:var(--mint)}
 .pkd .tag{margin-right:6px}
 .pkd .tag.alt{background:transparent;color:var(--mint);border:1px solid var(--g)}
 @media(max-width:900px){.pkd{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.pkev{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * max(5vw,16px));padding:2px max(5vw,16px) 8px;scrollbar-width:none}.pkev::-webkit-scrollbar{display:none}.pkev button{flex:none}}
+@media(max-width:600px){.pkev{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * max(5vw,16px));padding:2px max(5vw,16px) 8px;scrollbar-width:none}.pkev::-webkit-scrollbar{display:none}.pkev a{flex:none}}
 /* paquetes */
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -502,18 +524,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="info"></div>
   </div>
 </div></section>
-
-  <div class="cmpw"><table class="cmp">
-    <thead><tr><th></th><th>Consola grande<br><b>DDJ-FLX10</b></th><th>Consola pequeña<br><b>DDJ-FLX4</b></th></tr></thead>
-    <tbody>
-      <tr><th>Canales</th><td>4</td><td>2</td></tr>
-      <tr><th>Jogs</th><td>Con pantalla al centro</td><td>Sin pantalla</td></tr>
-      <tr><th>Medidas</th><td>71,6 × 40 cm</td><td>48,2 × 27,3 cm</td></tr>
-      <tr><th>Va mejor en</th><td>Bodas, quinceañeros y eventos con mucha gente</td><td>Cumpleaños y reuniones en casa</td></tr>
-    </tbody></table></div>
-  <p class="note" style="margin-top:10px">Medidas según Pioneer DJ. Las consolas no se alquilan: son con las que toco. Según tu evento, llevo la que mejor va.</p>
-</div></section>
-
 <section class="band luz" id="luces" data-page="equipos"><div class="wrap">
   <p class="eyebrow">Alquiler de luces</p>
   <h2>Luces para tu evento</h2>
@@ -558,6 +568,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="info"></div>
   </div>
   <h3 style="margin-top:40px">Mis dos consolas: FLX10 y FLX4</h3>
+  <div class="cmpw"><table class="cmp">
+    <thead><tr><th></th><th>Consola grande<br><b>DDJ-FLX10</b></th><th>Consola pequeña<br><b>DDJ-FLX4</b></th></tr></thead>
+    <tbody>
+      <tr><th>Canales</th><td>4</td><td>2</td></tr>
+      <tr><th>Jogs</th><td>Con pantalla al centro</td><td>Sin pantalla</td></tr>
+      <tr><th>Medidas</th><td>71,6 × 40 cm</td><td>48,2 × 27,3 cm</td></tr>
+      <tr><th>Va mejor en</th><td>Bodas, quinceañeros y eventos con mucha gente</td><td>Cumpleaños y reuniones en casa</td></tr>
+    </tbody></table></div>
+  <p class="note" style="margin-top:10px">Medidas según Pioneer DJ. Las consolas no se alquilan: son con las que toco. Según tu evento, llevo la que mejor va.</p>
+</div></section>
 
 <header class="scene" data-page="paquetes" style="--img:url(fotos/mezclando.jpg);--pos:50% 30%"><div class="wrap">
   <p class="eyebrow">Paquetes</p>
@@ -566,9 +586,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <button type="button" class="cue" aria-label="Bajar al contenido"><span></span></button>
 </div></header>
 <section class="band" id="paquetes" data-page="paquetes"><div class="wrap">
-  <p class="pkq">¿Qué vas a celebrar?</p>
-  <div class="pkev js-pkev" role="tablist" aria-label="Tipo de evento"></div>
-  <article class="pkd js-pkd" role="tabpanel" aria-live="polite"></article>
+  <div class="pkall"><b>Todos los paquetes incluyen</b><ul><li>DJ con mezclas en vivo (<span class="js-horas">5 horas</span>)</li><li>Traslado e instalación de equipos</li><li>Tus canciones: me pasas tu lista hasta 4 días antes</li><li>Pantalla, si la necesitas (bajo pedido)</li></ul></div>
+  <p class="pkq">Ir a tu evento:</p>
+  <div class="pkev js-pkev" role="navigation" aria-label="Paquetes por evento"></div>
+  <div class="js-pkgroups"></div>
 </div></section>
 
 <section class="band" id="combo" data-page="paquetes"><div class="wrap">
@@ -838,45 +859,36 @@ function syncMix(){
 $(".ch").forEach(c=>c.addEventListener("click",()=>{const s=c.dataset.s;sel.has(s)?sel.delete(s):sel.add(s);syncMix();if(ac&&fx&&ac.state==="running"){const i=SERV.findIndex(x=>x.n===s);pluck(ac.currentTime+.01,SCALE[(sel.has(s)?4:0)+i%4],.12);}}));
 
 /* paquetes */
-const HRS=(DATOS.horas.match(/\d+\s*horas/)||["5 horas"])[0];
-const CON={g:"Toco con mi consola grande (Pioneer DJ FLX10)",p:"Toco con mi consola pequeña (Pioneer DJ FLX4)"};
-const L1="Luces para la pista de baile",L2="Luces, si las quieres",PAN="Pantalla, si la necesitas (bajo pedido)",LIS="Tus canciones: me pasas tu lista hasta 4 días antes",TRA="Traslado e instalación de equipos incluidos";
-/* Un paquete por tipo de evento. c: consola (g grande, p pequeña); l: luces incluidas (1) u opcionales (0); m: momentos; x: algo extra. Sin precios ni número de personas. */
-const PKE=[
-  {e:"Bodas",n:"Boda",c:"g",l:1,d:"Música para cada momento de tu boda, desde que llegan los invitados hasta el último baile.",m:["Recepción de invitados","Entrada de los novios","Vals","Brindis","Fiesta"]},
-  {e:"Quinceañeros",n:"Quinceañero",c:"g",l:1,d:"Una fiesta a la altura de sus 15: entrada, vals y la pista llena hasta el final.",m:["Recepción de invitados","Entrada de la quinceañera","Vals","Fiesta"]},
-  {e:"Cumpleaños",n:"Cumpleaños",c:"p",l:0,d:"En casa, en un local o al aire libre, con la música que le gusta al cumpleañero.",m:["Llegada de invitados","Momento de la torta","Fiesta"]},
-  {e:"Baby showers",n:"Baby shower",c:"p",l:0,d:"Música suave para recibir a tus invitados y más alegre para celebrar.",m:["Recepción","Momentos especiales","Celebración"]},
-  {e:"Bautizos",n:"Bautizo",c:"p",l:0,d:"Música tranquila y familiar para celebrar después de la ceremonia.",m:["Recepción","Almuerzo o cena","Celebración"]},
-  {e:"Primeras comuniones",n:"Primera comunión",c:"p",l:0,d:"Para celebrar en familia, con música alegre para chicos y grandes.",m:["Recepción","Almuerzo o cena","Celebración"]},
-  {e:"Promociones y graduaciones",n:"Promoción",c:"g",l:1,d:"La fiesta de promoción con la música del momento y los clásicos que todos bailan.",m:["Recepción","Entrada de la promoción","Vals","Fiesta"]},
-  {e:"Aniversarios",n:"Aniversario",c:"p",l:0,d:"Para celebrar los años juntos con las canciones de su historia y las de hoy.",m:["Recepción","Su canción","Brindis","Fiesta"]},
-  {e:"Pedidas de mano",n:"Pedida de mano",c:"p",l:0,d:"La canción justa para el momento de la pregunta y música para celebrar el sí.",m:["Llegada de invitados","La pedida","Brindis","Celebración"]},
-  {e:"Despedidas de soltero",n:"Despedida de soltero",c:"p",l:1,d:"Una noche de fiesta con la música que eligen los amigos.",m:["Previa","Fiesta"]},
-  {e:"Fiestas infantiles",n:"Fiesta infantil",c:"p",l:0,d:"Música alegre para que bailen los niños y también los grandes.",m:["Llegada de invitados","Momento de la torta","Fiesta"]},
-  {e:"Eventos de empresa",n:"Empresa",c:"g",l:0,d:"Aniversarios de empresa, celebraciones y reuniones del equipo, con factura.",m:["Recepción","Música de fondo","Brindis","Fiesta"],x:"Emito factura"},
-  {e:"Fiestas de fin de año",n:"Fin de año",c:"g",l:1,d:"Para la fiesta de fin de año de tu empresa, tu familia o tus amigos.",m:["Recepción","Cena","Brindis","Fiesta"]},
-  {e:"Inauguraciones",n:"Inauguración",c:"p",l:0,d:"Música para recibir a tus clientes e invitados el día que abres.",m:["Llegada de invitados","Corte de cinta","Celebración"]},
-  {e:"Reuniones familiares",n:"Reunión familiar",c:"p",l:0,d:"Para la reunión del fin de semana. Si prefieres poner tu música, alquilas solo los parlantes.",m:["Almuerzo o cena","Sobremesa","Baile"]},
-  {e:"Fiestas temáticas",n:"Fiesta temática",c:"p",l:1,d:"Años 80, 90, salsa, rock o la temática que elijas: armo la música según tu fiesta.",m:["Recepción","Fiesta temática"]},
-  {e:"A tu medida",n:"A tu medida",c:"",l:0,d:"¿Tu evento no está en la lista o necesitas algo distinto? Arma tu propio combo: solo DJ, solo parlantes, solo luces o todo junto.",m:[]}
+/* Paquetes: uno por cada tipo de evento, con lo que incluye ese evento. Sin precios ni número de personas.
+   g: grupo; srv: servicios que se marcan al cotizar. Lo común a todos va arriba en "Todos los paquetes incluyen". */
+const PKG=[["grandes","Bodas y celebraciones grandes","Para los eventos con más invitados y momentos especiales."],["fiestas","Fiestas","Para bailar de principio a fin."],["familia","Familia","Celebraciones más tranquilas, en casa o en un local."],["empresa","Empresas y negocios","Con factura."]];
+const L="Luces",PKE=[
+  {g:"grandes",e:"Bodas",n:"Paquete Boda",d:"Música para cada momento de tu boda, desde que llegan los invitados hasta el último baile.",srv:["DJ","Parlantes",L],i:["Música suave para recibir a los invitados","Entrada de los novios con la canción que elijan","Vals y primer baile de los novios","Música de fondo para el brindis","Fiesta con mezclas en vivo hasta el cierre","Parlantes y luces para la pista de baile"]},
+  {g:"grandes",e:"Quinceañeros",n:"Paquete Quinceañero",d:"Una fiesta a la altura de sus 15, con cada momento bien marcado.",srv:["DJ","Parlantes",L],i:["Música para recibir a los invitados","Entrada de la quinceañera con su canción","Vals con su papá, su familia y sus padrinos","Música para el brindis y los momentos de la familia","Fiesta con lo último y los clásicos","Parlantes y luces para la pista de baile"]},
+  {g:"grandes",e:"Promociones y graduaciones",n:"Paquete Promoción",d:"La fiesta de promoción que todos van a recordar.",srv:["DJ","Parlantes",L],i:["Entrada de la promoción","Vals de promoción","Música del momento y los clásicos que todos bailan","Fiesta con mezclas en vivo hasta el cierre","Parlantes según el tamaño del local","Luces para la pista de baile"]},
+  {g:"grandes",e:"Fiestas de fin de año",n:"Paquete Fin de año",d:"Para la fiesta de fin de año de tu empresa, tu familia o tus amigos.",srv:["DJ","Parlantes",L],i:["Música de fondo para la cena","Música para el brindis","Fiesta con salsa, cumbia, reggaetón y lo que pida tu gente","Parlantes según el tamaño del lugar","Luces para la pista de baile"]},
+  {g:"fiestas",e:"Cumpleaños",n:"Paquete Cumpleaños",d:"En casa, en un local o al aire libre, con la música que le gusta al cumpleañero.",srv:["DJ","Parlantes"],i:["Música de fondo mientras llegan los invitados","La canción que elijas para el momento de la torta","Fiesta con los géneros favoritos del cumpleañero","Parlantes según el tamaño del lugar","Luces para la pista, si las quieres"]},
+  {g:"fiestas",e:"Despedidas de soltero",n:"Paquete Despedida",d:"Una noche de fiesta con la música que eligen los amigos.",srv:["DJ","Parlantes",L],i:["Música para la previa","Fiesta con mezclas en vivo","Las canciones que pidan los amigos","Parlantes y luces de fiesta"]},
+  {g:"fiestas",e:"Fiestas temáticas",n:"Paquete Temático",d:"Años 80, 90, salsa, rock o la temática que elijas.",srv:["DJ","Parlantes",L],i:["Música armada según la temática de tu fiesta","Mezclas en vivo de la época o del género que elijas","Parlantes según el tamaño del lugar","Luces para ambientar la fiesta"]},
+  {g:"fiestas",e:"Fiestas infantiles",n:"Paquete Infantil",d:"Música alegre para que bailen los niños y también los grandes.",srv:["DJ","Parlantes"],i:["Música alegre para los niños","Música para los juegos que organices","La canción para el momento de la torta","Parlantes según el tamaño del lugar"]},
+  {g:"familia",e:"Baby showers",n:"Paquete Baby shower",d:"Música suave para recibir a tus invitados y más alegre para celebrar.",srv:["DJ","Parlantes"],i:["Música suave para recibir a los invitados","Música de fondo para los juegos y los regalos","La canción que elijas para el momento especial","Parlantes según el tamaño del lugar"]},
+  {g:"familia",e:"Bautizos",n:"Paquete Bautizo",d:"Para celebrar en familia después de la ceremonia.",srv:["DJ","Parlantes"],i:["Música tranquila para recibir a la familia","Música de fondo para el almuerzo o la cena","Música alegre para celebrar","Parlantes según el tamaño del lugar"]},
+  {g:"familia",e:"Primeras comuniones",n:"Paquete Primera comunión",d:"Para celebrar en familia, con música para chicos y grandes.",srv:["DJ","Parlantes"],i:["Música tranquila para recibir a la familia","Música de fondo para el almuerzo o la cena","Música alegre para chicos y grandes","Parlantes según el tamaño del lugar"]},
+  {g:"familia",e:"Aniversarios",n:"Paquete Aniversario",d:"Para celebrar los años juntos con las canciones de su historia.",srv:["DJ","Parlantes"],i:["Música de la época en que se conocieron","Su canción para un momento especial","Música para el brindis","Baile con los clásicos y lo de hoy","Parlantes y luces, si las quieren"]},
+  {g:"familia",e:"Pedidas de mano",n:"Paquete Pedida de mano",d:"La canción justa para la pregunta y música para celebrar el sí.",srv:["DJ","Parlantes"],i:["Música ambiental mientras llegan los invitados","La canción que elijas para el momento de la pregunta","Música para el brindis","Celebración con baile","Parlantes según el tamaño del lugar"]},
+  {g:"familia",e:"Reuniones familiares",n:"Paquete Reunión familiar",d:"Para la reunión del fin de semana, en casa o en un local.",srv:["DJ","Parlantes"],i:["Música de fondo para el almuerzo o la cena","Baile para cerrar la reunión","Parlantes según el tamaño del lugar","Si prefieres poner tu música, alquilas solo los parlantes"]},
+  {g:"empresa",e:"Eventos de empresa",n:"Paquete Empresa",d:"Aniversarios de empresa, celebraciones y reuniones del equipo.",srv:["DJ","Parlantes",L],i:["Música de fondo para la recepción","Música para el brindis o los reconocimientos","Fiesta de cierre con mezclas en vivo","Parlantes y luces según el lugar","Emito factura"]},
+  {g:"empresa",e:"Inauguraciones",n:"Paquete Inauguración",d:"Música para recibir a tus clientes e invitados el día que abres.",srv:["DJ","Parlantes"],i:["Música para recibir a clientes e invitados","Música para el corte de cinta","Ambiente musical durante la atención","Parlantes según el tamaño del lugar","Emito factura"]}
 ];
-const pkInc=p=>p.c?["DJ con mezclas en vivo durante "+HRS,CON[p.c],"Parlantes según el tamaño del lugar",p.l?L1:L2,LIS,TRA,PAN].concat(p.x?[p.x]:[]):["Solo DJ, solo parlantes, solo luces o todo","Pantalla bajo pedido",TRA,"Lo que tu evento necesite"];
-const pkSrv=p=>p.c?(p.l?["DJ","Parlantes","Luces"]:["DJ","Parlantes"]):[];
-let pkCur=0;
-function showPk(i){pkCur=i;const p=PKE[i];
-  $(".js-pkev button").forEach((b,k)=>{b.setAttribute("aria-selected",k===i);b.tabIndex=k===i?0:-1;});
-  $1(".js-pkd").innerHTML='<div><span class="tag">Paquete</span>'+(p.c==="g"?'<span class="tag alt">Para eventos grandes</span>':"")+"<h3>"+esc(p.n)+'</h3><p class="pd">'+esc(p.d)+'</p><h4>Incluye</h4><ul class="inc">'+pkInc(p).map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul></div>"
-   +'<div>'+(p.m.length?'<h4>La música para cada momento</h4><ol class="mom">'+p.m.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol>":'<h4>Tú eliges</h4><p class="pd">Sube los faders de lo que necesitas en “Arma tu combo” y te preparo la cotización.</p>')
-   +'<div class="acts">'+(p.c?'<a class="btn wa" '+waAttr("Hola DJ Yoe's, quiero consultar disponibilidad para el paquete "+p.n+".")+'><svg><use href="#i-wa"/></svg>Consultar disponibilidad</a><a class="btn ghost js-pkq" href="#cotizar">Cotizar con mis datos</a>':'<a class="btn wa" href="#combo">Armar mi combo</a>')+'</div><p class="note">Sin precios publicados: te paso la cotización por WhatsApp según tu fecha y lugar.</p></div>';
-  const q=$1(".js-pkq");if(q)q.addEventListener("click",()=>{sel.clear();pkSrv(p).forEach(x=>sel.add(x));syncMix();const tb=$1('.js-tipo button[data-v="'+p.e.replace(/"/g,"")+'"]');if(tb)tb.click();});}
-$1(".js-pkev").innerHTML=PKE.map((p,i)=>'<button type="button" role="tab" aria-selected="false" data-i="'+i+'">'+esc(p.e)+"</button>").join("");
-$(".js-pkev button").forEach(b=>b.addEventListener("click",()=>showPk(+b.dataset.i)));
-$1(".js-pkev").addEventListener("keydown",ev=>{if(ev.key!=="ArrowRight"&&ev.key!=="ArrowLeft")return;const n=(pkCur+(ev.key==="ArrowRight"?1:-1)+PKE.length)%PKE.length;showPk(n);$(".js-pkev button")[n].focus();});
-showPk(0);
-/* eventos en Inicio: cada uno abre su paquete */
-$1(".js-evs").innerHTML=DATOS.eventos.map(e=>{const i=PKE.findIndex(p=>p.e===e);return '<a role="listitem" href="#paquetes" data-i="'+(i<0?PKE.length-1:i)+'">'+esc(e)+"</a>";}).join("");
-$(".js-evs a").forEach(a=>a.addEventListener("click",()=>showPk(+a.dataset.i)));
+const slug=t=>"pk-"+t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
+const card=p=>'<article class="pkc" id="'+slug(p.e)+'"><span class="ev">'+esc(p.e)+"</span><h3>"+esc(p.n)+'</h3><p class="pd">'+esc(p.d)+"</p><ul>"+p.i.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ul><div class="acts"><a class="btn wa" '+waAttr("Hola DJ Yoe's, quiero consultar disponibilidad para el "+p.n+".")+'><svg><use href="#i-wa"/></svg>Consultar este paquete</a><a class="link js-pkq" href="#cotizar" data-e="'+esc(p.e)+'" data-s="'+p.srv.join(",")+'">Cotizar con mis datos</a></div></article>';
+$1(".js-pkgroups").innerHTML=PKG.map(([g,t,sub])=>'<h3 class="pkgh">'+esc(t)+'</h3><p class="pkgs">'+esc(sub)+'</p><div class="pkgrid'+(PKE.filter(p=>p.g===g).length===4?" g4":"")+'">'+PKE.filter(p=>p.g===g).map(card).join("")+(g==="empresa"?'<article class="pkc med" id="pk-a-tu-medida"><span class="ev">Otro evento</span><h3>A tu medida</h3><p class="pd">¿Tu evento no está en la lista o necesitas algo distinto? Arma tu propio combo.</p><ul><li>Solo DJ, solo parlantes, solo luces o todo junto</li><li>Pantalla bajo pedido</li><li>Lo que tu evento necesite</li></ul><div class="acts"><a class="btn wa" href="#combo">Armar mi combo</a></div></article>':"")+"</div>").join("");
+$1(".js-pkev").innerHTML=PKE.map(p=>'<a href="#'+slug(p.e)+'">'+esc(p.e)+"</a>").join("")+'<a href="#pk-a-tu-medida">Otro evento</a>';
+const hlPk=id=>{const c=document.getElementById(id);if(!c)return;$(".pkc.hl").forEach(x=>x.classList.remove("hl"));c.classList.add("hl");setTimeout(()=>c.classList.remove("hl"),2600);};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#pk-"]');if(a)setTimeout(()=>hlPk(a.getAttribute("href").slice(1)),60);
+  const q=e.target.closest(".js-pkq");if(q){sel.clear();q.dataset.s.split(",").forEach(x=>sel.add(x));syncMix();const tb=$1('.js-tipo button[data-v="'+q.dataset.e+'"]');if(tb)tb.click();}});
+/* eventos en Inicio: cada uno lleva a su paquete */
+$1(".js-evs").innerHTML=DATOS.eventos.map(e=>'<a role="listitem" href="#'+(PKE.some(p=>p.e===e)?slug(e):"pk-a-tu-medida")+'">'+esc(e)+"</a>").join("");
 /* luces */
 {const ls=$1("#lshow"),lb2=$1("#lbtn");lb2.addEventListener("click",()=>{const on=lb2.getAttribute("aria-pressed")!=="true";lb2.setAttribute("aria-pressed",on);ls.classList.toggle("off",!on);lb2.textContent=on?"Apagar luces":"Encender luces";});
  const lw=$1(".js-lwa");lw.outerHTML='<a class="btn wa js-lwa" '+waAttr("Hola DJ Yoe's, quiero consultar por el alquiler de luces para mi evento.")+'><svg><use href="#i-wa"/></svg>Consultar luces</a>';
