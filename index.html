@@ -53,6 +53,7 @@ nav .wrap{display:flex;align-items:center;gap:12px 22px;padding:10px max(5vw,16p
 .logo{font-family:Lexend,Arial,sans-serif;font-weight:800;font-size:21px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .logo img{width:38px;height:auto}
 .logo b{color:var(--g)}
+body[data-pg="inicio"] .logo .lt{display:none}
 nav .links{display:flex;gap:6px}
 nav .links a{flex:none;text-decoration:none;color:var(--soft);font-weight:700;font-size:15px;white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
 nav .links a:hover{color:var(--ink);border-color:var(--line)}
@@ -400,7 +401,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </svg>
 
 <nav><div class="wrap">
-  <a class="logo" href="#inicio"><img src="logo-icono.png" alt="">DJ <b>YOE'S</b></a>
+  <a class="logo" href="#inicio" aria-label="DJ Yoe's, ir al inicio"><img src="logo-icono.png" alt=""><span class="lt">DJ <b>YOE'S</b></span></a>
   <div class="links" aria-label="Secciones"><a href="#inicio" data-p="inicio">Inicio</a><a href="#envivo" data-p="envivo">En vivo</a><a href="#equipos" data-p="equipos">Equipos</a><a href="#paquetes" data-p="paquetes">Paquetes</a><a href="#como" data-p="preguntas">Preguntas</a><a href="#cotizar" data-p="reservar">Reservar</a></div>
   <a class="btn wa js-wa" href="#contacto"><svg><use href="#i-wa"/></svg>Cotiza por WhatsApp</a>
 </div><span class="scrollbar" id="sbar"></span></nav>
@@ -433,7 +434,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
             <g fill="none" stroke="#0f3348" stroke-width="1.4" id="grooves"></g>
             <path d="M200 30 A170 170 0 0 1 340 105" stroke="#9ff0cb" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
             <circle cx="200" cy="200" r="84" fill="#031018" stroke="#143a50" stroke-width="3"/>
-            <clipPath id="lab"><circle cx="200" cy="200" r="82"/></clipPath><image href="logo.png" x="108" y="104" width="184" height="184" clip-path="url(#lab)"/>
+            <clipPath id="lab"><circle cx="200" cy="200" r="82"/></clipPath><image href="logo-icono.png" x="150" y="155" width="100" height="90.6" clip-path="url(#lab)"/>
           </g>
           <circle cx="200" cy="200" r="6" fill="#9ff0cb"/>
         </svg>
@@ -677,7 +678,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></section>
 
 <nav class="pager" aria-label="Cambiar de sección"><a class="next-scene" href="#equipos"></a><div class="wrap"><a class="prev" href="#inicio"></a></div></nav>
-<footer><div class="wrap"><span>DJ Yoe's · Música y sonido para eventos</span><span class="js-zona2"></span></div></footer>
+<footer><div class="wrap"><span>Música y sonido para eventos</span><span class="js-zona2"></span></div></footer>
 <div class="bar"><a class="btn wa js-wa pulse" href="#contacto"><svg><use href="#i-wa"/></svg>Cotiza tu evento</a><a class="btn ghost js-tel" href="#contacto"><svg><use href="#i-tel"/></svg>Llamar</a></div>
 
 <script>
@@ -750,7 +751,7 @@ $(".js-adel2").forEach(e=>{e.textContent="Reserva con "+DATOS.anticipacion+" de 
  const NX={inicio:["media/vive.jpg","50% 40%","Vuelve al inicio","Escríbeme y separa tu fecha."],equipos:["fotos/flx10-jardin.jpg","50% 45%","Equipos","Consolas, parlantes en 360° y luces."],envivo:["fotos/pista.jpg","50% 62%","En vivo","Mira cómo toco y cómo se llena la pista."],paquetes:["fotos/mezclando.jpg","50% 30%","Paquetes","Un paquete para cada tipo de evento."],preguntas:["fotos/flx4-local.jpg","50% 55%","Preguntas","Cómo funciona y lo que más me preguntan."],reservar:["fotos/evento.jpg","50% 28%","Reservar","Cotiza en 3 pasos y separa tu fecha."]};let cur="";
  const pageOf=id=>{const el=id&&document.getElementById(id);const sec=el&&el.closest("[data-page]");return sec?sec.dataset.page:null;};
  function go(first){const id=decodeURIComponent(location.hash.slice(1));const pg=pageOf(id)||"inicio";
-  if(pg!==cur){cur=pg;secs.forEach(e=>{const on=e.dataset.page===pg;e.classList.toggle("off",!on);e.classList.remove("pg-in");if(on){void e.offsetWidth;if(!first)e.classList.add("pg-in");}});
+  if(pg!==cur){cur=pg;document.body.dataset.pg=pg;secs.forEach(e=>{const on=e.dataset.page===pg;e.classList.toggle("off",!on);e.classList.remove("pg-in");if(on){void e.offsetWidth;if(!first)e.classList.add("pg-in");}});
    links.forEach(a=>a.dataset.p===pg?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
    const i=PAGES.findIndex(p=>p[0]===pg),P=PAGES[i-1],N=PAGES[i+1];
    prev.innerHTML=P?"<small>← Anterior</small>"+P[1]:"";prev.href="#"+(P?FIRST[P[0]]:"inicio");
